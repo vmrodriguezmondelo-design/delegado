@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-local: #2563eb; /* Blue for local team */
+    --color-rival: #dc2626; /* Red for rival team */
+    --color-local-light: rgba(37, 99, 235, 0.2);
+    --color-rival-light: rgba(220, 38, 38, 0.2);
+  }
+
+  body {
+    @apply bg-slate-950 text-white;
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-lg;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+}
+
+@layer utilities {
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
+
+  .animate-slideUp {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-pulse {
+    animation: pulse 2s infinite;
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-out;
+  }
+
+  /* Event-specific animations */
+  @keyframes confetti-fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes goalFlash {
+    0%, 100% {
+      background-color: transparent;
+    }
+    50% {
+      background-color: rgba(34, 197, 94, 0.3);
+    }
+  }
+
+  @keyframes cardShake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-8px);
+    }
+    75% {
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes redFlash {
+    0%, 100% {
+      background-color: transparent;
+    }
+    50% {
+      background-color: rgba(220, 38, 38, 0.4);
+    }
+  }
+
+  @keyframes timeoutPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes scoreFlash {
+    0%, 100% {
+      background-color: transparent;
+    }
+    50% {
+      background-color: rgba(34, 197, 94, 0.2);
+    }
+  }
+
+  .animate-confetti {
+    animation: confetti-fall 2s ease-in forwards;
+  }
+
+  .animate-goal-flash {
+    animation: goalFlash 1s ease-out;
+  }
+
+  .animate-card-shake {
+    animation: cardShake 0.8s ease-out;
+  }
+
+  .animate-red-flash {
+    animation: redFlash 1s ease-out;
+  }
+
+  .animate-timeout-pulse {
+    animation: timeoutPulse 3s ease-in-out infinite;
+  }
+
+  .animate-score-flash {
+    animation: scoreFlash 1s ease-out;
+  }
+
+  /* Team color utilities */
+  .bg-team-local {
+    background-color: var(--color-local);
+  }
+
+  .bg-team-local-light {
+    background-color: var(--color-local-light);
+  }
+
+  .bg-team-rival {
+    background-color: var(--color-rival);
+  }
+
+  .bg-team-rival-light {
+    background-color: var(--color-rival-light);
+  }
+
+  .text-team-local {
+    color: var(--color-local);
+  }
+
+  .text-team-rival {
+    color: var(--color-rival);
+  }
+
+  .border-team-local {
+    border-color: var(--color-local);
+  }
+
+  .border-team-rival {
+    border-color: var(--color-rival);
+  }
+}
